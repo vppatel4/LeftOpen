@@ -1,0 +1,45 @@
+/* Design tokens. Every color, space, radius and shadow in the app comes from here. */
+:root {
+  /* palette: warm, no green, no blue */
+  --cream: #f3e9dd;        /* page background */
+  --surface: #fbf5ee;      /* card surface */
+  --cocoa: #2d2220;        /* main text */
+  --cocoa-muted: #6e5b53;  /* secondary text (5.3:1 on cream) */
+  --terracotta: #c0573e;   /* primary */
+  --terracotta-deep: #a4472f; /* primary for filled buttons, so white text passes AA */
+  --plum: #6b3e5c;         /* secondary */
+  --mustard: #d9a033;      /* accent */
+  --risk-high: #a23b2e;    /* brick */
+  --risk-medium: #d08a2e;  /* ochre */
+  --risk-low: #a38f80;     /* warm taupe */
+  --on-dark: #fffaf4;
+
+  /* type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* 8px spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 16px;
+  --s4: 24px;
+  --s5: 32px;
+  --s6: 48px;
+  --s7: 64px;
+
+  /* radii */
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 999px;
+
+  /* clay shadows: soft drop shadow outside + light highlight and soft dark inside */
+  --clay: 12px 14px 28px rgba(110, 72, 52, 0.18), -8px -8px 20px rgba(255, 252, 247, 0.85),
+    inset 2px 2px 3px rgba(255, 255, 255, 0.7), inset -3px -4px 8px rgba(160, 110, 85, 0.12);
+  --clay-sm: 6px 7px 14px rgba(110, 72, 52, 0.18), -4px -4px 10px rgba(255, 252, 247, 0.8),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.7), inset -2px -2px 5px rgba(160, 110, 85, 0.12);
+  --clay-pressed: inset 4px 5px 10px rgba(110, 72, 52, 0.22),
+    inset -4px -4px 10px rgba(255, 252, 247, 0.7);
+  --focus-ring: 0 0 0 3px var(--cream), 0 0 0 6px var(--plum);
+}
