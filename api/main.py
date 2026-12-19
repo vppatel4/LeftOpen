@@ -93,7 +93,7 @@ def create_app(service=None, store=None) -> FastAPI:
                 "test", "comparison", "pr_curve", "calibration", "calibration_max_gap",
                 "permutation_importance", "lr_coefficients", "lr_text_words", "test_rows",
                 "test_days", "test_positive_rate", "test_start", "test_end",
-                "best_on_validation", "best_lr", "lr_gap"]
+                "best_on_validation", "best_lr", "lr_gap", "costs", "test_by_year"]
         return {k: r.get(k) for k in keys}
 
     @app.post("/simulate-threshold", response_model=SimulateResponse)
