@@ -31,6 +31,7 @@ def test_nice_names():
     assert nice_name("text__index scan") == 'words: "index scan"'
     assert nice_name("tags__tag_mysql") == "tag: mysql"
     assert nice_name("time__hour_3") == "posted at hour 3 (UTC)"
+    assert nice_name("time__day_of_week_5") == "posted on a Saturday"
 
 
 def test_top_reasons_for_logistic_regression():

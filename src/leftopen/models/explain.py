@@ -10,6 +10,8 @@ import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.pipeline import Pipeline
 
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
 NICE = {
     "title_len": "title length",
     "body_len": "body length",
@@ -36,7 +38,9 @@ def nice_name(raw: str) -> str:
         return f"tag: {name.removeprefix('tag_')}"
     if group == "time":
         col, _, val = name.rpartition("_")
-        return f"posted at hour {val} (UTC)" if col == "hour" else f"posted on weekday {val}"
+        if col == "hour":
+            return f"posted at hour {val} (UTC)"
+        return f"posted on a {DAYS[int(val)]}"
     return NICE.get(name, name)
 
 
