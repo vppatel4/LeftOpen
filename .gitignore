@@ -3,6 +3,7 @@
 
 # trained models and large artifacts
 models/*.joblib
+models/*.json
 models/*.pkl
 models/*.txt
 models/*.bin
