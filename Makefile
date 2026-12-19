@@ -26,7 +26,8 @@ eval:
 	$(PY) -m leftopen.evaluation.report
 
 up:
-	docker compose up --build
+	docker compose up --build -d
+	docker compose exec api python -m api.seed
 
 down:
 	docker compose down
