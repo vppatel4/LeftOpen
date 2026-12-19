@@ -1,0 +1,37 @@
+# data (raw and processed) is never committed
+data/
+
+# trained models and large artifacts
+models/*.joblib
+models/*.pkl
+models/*.txt
+models/*.bin
+models/*.pt
+models/*.safetensors
+models/transformer/
+
+# secrets
+.env
+
+# private study guide
+EXPLANATION.md
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# node
+node_modules/
+frontend/dist/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
