@@ -4,7 +4,7 @@ Usage:
     python -m leftopen.data.build
 """
 
-import pandas as pd
+import json
 
 from leftopen import config
 from leftopen.data.labels import add_labels
@@ -30,7 +30,13 @@ def main() -> None:
     labeled.to_parquet(config.PROCESSED_DIR / "questions.parquet", index=False)
     answers.to_parquet(config.PROCESSED_DIR / "answers.parquet", index=False)
     users.to_parquet(config.PROCESSED_DIR / "users.parquet", index=False)
-    pd.Series({"dump_end": dump_end}).to_json(config.PROCESSED_DIR / "meta.json")
+    meta = {
+        "dump_end": str(dump_end),
+        "n_questions_parsed": len(questions),
+        "n_answers_parsed": len(answers),
+        "n_users": len(users),
+    }
+    (config.PROCESSED_DIR / "meta.json").write_text(json.dumps(meta, indent=2))
     print("saved to", config.PROCESSED_DIR)
 
 
