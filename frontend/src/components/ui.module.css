@@ -1,0 +1,168 @@
+/* Clay components. Shadows come from tokens.css so every surface feels the same. */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+  box-shadow: var(--clay);
+}
+
+.cardTight {
+  padding: var(--s3);
+  border-radius: var(--r-md);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  border: 0;
+  cursor: pointer;
+  font: 600 0.95rem/1 var(--font-body);
+  padding: 12px var(--s4);
+  border-radius: var(--r-pill);
+  color: var(--on-dark);
+  background: var(--terracotta-deep);
+  box-shadow: 5px 6px 12px rgba(120, 50, 30, 0.28), -3px -3px 8px rgba(255, 250, 244, 0.75),
+    inset 2px 2px 3px rgba(255, 200, 175, 0.45), inset -2px -3px 5px rgba(80, 25, 10, 0.25);
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+/* the "press in": outer shadow flips to inset */
+.button:active,
+.button[aria-pressed="true"] {
+  transform: translateY(1px);
+  box-shadow: inset 4px 4px 9px rgba(70, 20, 8, 0.4), inset -3px -3px 7px rgba(255, 190, 160, 0.3);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.buttonSoft {
+  color: var(--cocoa);
+  background: var(--surface);
+  box-shadow: var(--clay-sm);
+}
+
+.buttonSoft:active,
+.buttonSoft[aria-pressed="true"] {
+  box-shadow: var(--clay-pressed);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 8px;
+  border-radius: var(--r-pill);
+  font: 600 0.8rem/1.4 var(--font-body);
+  white-space: nowrap;
+  box-shadow: inset 1px 1px 2px rgba(255, 255, 255, 0.35), inset -1px -2px 3px rgba(0, 0, 0, 0.12);
+}
+
+.high {
+  background: var(--risk-high);
+  color: var(--on-dark);
+}
+
+.medium {
+  background: var(--risk-medium);
+  color: var(--cocoa);
+}
+
+.low {
+  background: var(--risk-low);
+  color: var(--cocoa);
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font: 500 0.78rem/1.6 var(--font-mono);
+  color: var(--plum);
+  background: rgba(107, 62, 92, 0.09);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  border: 0;
+  border-radius: var(--r-sm);
+  padding: 12px var(--s3);
+  font: 400 1rem/1.5 var(--font-body);
+  color: var(--cocoa);
+  background: var(--cream);
+  box-shadow: var(--clay-pressed);
+}
+
+.textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: var(--s1);
+}
+
+.state {
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  text-align: center;
+  padding: var(--s6) var(--s4);
+  color: var(--cocoa-muted);
+}
+
+.stateIcon {
+  color: var(--terracotta);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 4px solid rgba(192, 87, 62, 0.2);
+  border-top-color: var(--terracotta);
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stat {
+  display: grid;
+  gap: 2px;
+}
+
+.statValue {
+  font: 500 1.6rem/1.1 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: var(--cocoa-muted);
+}
