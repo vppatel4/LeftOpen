@@ -15,7 +15,10 @@ FIGURES_DIR = REPORTS_DIR / "figures"
 # data source: Database Administrators Stack Exchange, dump of 2026-06-30
 SITE = "dba.stackexchange.com"
 DUMP_DATE = "2026-06-30"
-DUMP_URL = f"https://archive.org/download/stackexchange_20260630/{SITE}.7z"
+DUMP_URL = (
+    "https://archive.org/download/stackexchange_20260630/"
+    f"stackexchange_20260630/{SITE}.7z"
+)
 
 # label
 ANSWER_WINDOW_HOURS = 24  # unanswered_24h = 1 if no answer within this many hours
