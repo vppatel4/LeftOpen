@@ -1,0 +1,28 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-leftopen}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-leftopen}
+      POSTGRES_DB: ${POSTGRES_DB:-leftopen}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-leftopen}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The pipeline image runs the data and ML steps with the same Python 3.11 everywhere.
+  pipeline:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+    profiles: ["pipeline"]
+
+volumes:
+  pgdata:
