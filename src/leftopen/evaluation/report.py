@@ -44,6 +44,10 @@ def comparison_table(r: dict) -> list[str]:
 def results_md(r: dict, meta: dict) -> str:
     t, cm, costs = r["test"], r["test"]["confusion"], r["costs"]
     lift = t["pr_auc"] / r["test_positive_rate"]
+    val_cost, val_all = costs["validation"]["model"], costs["validation"]["flag_all"]
+    test_cost, test_all = costs["test"]["model"], costs["test"]["flag_all"]
+    words_up = ", ".join(f"`{w}`" for w in list(r["lr_text_words"]["raises_risk"])[:10])
+    words_down = ", ".join(f"`{w}`" for w in list(r["lr_text_words"]["lowers_risk"])[:10])
     lines = [
         "# Results",
         "",
@@ -90,11 +94,10 @@ def results_md(r: dict, meta: dict) -> str:
         "",
         f"With a 5:1 cost ratio the break-even risk is about 1 / (1 + 5) = 17%, so the model flags "
         f"most questions ({pct(costs['test']['share_flagged'])} on test). On validation that "
-        f"policy cost {costs['validation']['model']:,.0f} versus {costs['validation']['flag_all']:,.0f} "
-        f"for flagging everything. **On test it cost {costs['test']['model']:,.0f} versus "
-        f"{costs['test']['flag_all']:,.0f} for flagging everything**: once the unanswered rate rose "
-        f"to {pct(r['test_positive_rate'])}, the cost rule alone was no better than flagging every "
-        "question. See [drift.md](drift.md).",
+        f"policy cost {val_cost:,.0f} versus {val_all:,.0f} for flagging everything. "
+        f"**On test it cost {test_cost:,.0f} versus {test_all:,.0f} for flagging everything**: "
+        f"once the unanswered rate rose to {pct(r['test_positive_rate'])}, the cost rule alone "
+        "was no better than flagging every question. See [drift.md](drift.md).",
         "",
         "## Daily review capacity (precision@K / recall@K)",
         "",
@@ -103,7 +106,7 @@ def results_md(r: dict, meta: dict) -> str:
         "",
         f"- precision@K = **{pct(t['precision_at_k'])}** of reviewed questions really went "
         f"unanswered (vs {pct(r['test_positive_rate'])} if picked at random)",
-        f"- recall@K = {pct(t['recall_at_k'])} of all unanswered questions were in the reviewed set",
+        f"- recall@K = {pct(t['recall_at_k'])} of all unanswered questions were reviewed",
         "",
         "## Calibration",
         "",
@@ -144,8 +147,8 @@ def results_md(r: dict, meta: dict) -> str:
         "",
         "Words and phrases with the largest TF-IDF weights:",
         "",
-        "- Raises risk: " + ", ".join(f"`{w}`" for w in list(r["lr_text_words"]["raises_risk"])[:10]),
-        "- Lowers risk: " + ", ".join(f"`{w}`" for w in list(r["lr_text_words"]["lowers_risk"])[:10]),
+        f"- Raises risk: {words_up}",
+        f"- Lowers risk: {words_down}",
         "",
         "Error analysis: [error_analysis.md](error_analysis.md). "
         "Every run: [experiments.csv](experiments.csv).",

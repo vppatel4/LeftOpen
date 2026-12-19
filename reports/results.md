@@ -47,7 +47,7 @@ With a 5:1 cost ratio the break-even risk is about 1 / (1 + 5) = 17%, so the mod
 If helpers review the top 10.0% of each day's questions (1.5 per day on average in the test period):
 
 - precision@K = **60.2%** of reviewed questions really went unanswered (vs 38.7% if picked at random)
-- recall@K = 23.7% of all unanswered questions were in the reviewed set
+- recall@K = 23.7% of all unanswered questions were reviewed
 
 ## Calibration
 
