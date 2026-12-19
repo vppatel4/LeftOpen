@@ -22,6 +22,8 @@ train:
 # threshold, calibration, importance, error analysis, final test evaluation
 eval:
 	$(PY) -m leftopen.evaluation.evaluate
+	$(PY) -m leftopen.evaluation.drift
+	$(PY) -m leftopen.evaluation.report
 
 up:
 	docker compose up --build
