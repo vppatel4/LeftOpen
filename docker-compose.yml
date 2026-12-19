@@ -15,6 +15,38 @@ services:
       timeout: 3s
       retries: 10
 
+  # The model files and reports are made by the pipeline (make data features train eval)
+  # and mounted read-only, so the image stays small and never contains data.
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-leftopen}:${POSTGRES_PASSWORD:-leftopen}@db:5432/${POSTGRES_DB:-leftopen}
+      LEFTOPEN_MODELS_DIR: /app/models
+      LEFTOPEN_REPORTS_DIR: /app/reports
+      LEFTOPEN_PROCESSED_DIR: /app/data/processed
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8080
+    volumes:
+      - ./models:/app/models:ro
+      - ./reports:/app/reports:ro
+      - ./data/processed:/app/data/processed:ro
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
   # The pipeline image runs the data and ML steps with the same Python 3.11 everywhere.
   pipeline:
     build: .
