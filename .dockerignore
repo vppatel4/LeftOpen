@@ -1,0 +1,9 @@
+data
+models/*.joblib
+.venv
+venv
+node_modules
+frontend
+.git
+EXPLANATION.md
+.env
