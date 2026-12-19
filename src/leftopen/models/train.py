@@ -61,8 +61,14 @@ def main(only: str | None = None) -> None:
           f"val {len(val):,} rows ({y_val.mean():.1%} unanswered)")
 
     config.MODELS_DIR.mkdir(exist_ok=True)
-    preds = pd.DataFrame({"id": val["id"].to_numpy(), "y": y_val})
-    results = {}
+    preds_path = config.PROCESSED_DIR / "val_preds.parquet"
+    results_path = config.REPORTS_DIR / "val_results.json"
+    if only == "lgbm":  # keep the earlier baseline + LR results, add LightGBM to them
+        preds = pd.read_parquet(preds_path)
+        results = json.loads(results_path.read_text())
+    else:
+        preds = pd.DataFrame({"id": val["id"].to_numpy(), "y": y_val})
+        results = {}
 
     def record(name, model, params, cv_score, secs):
         p, m = val_scores(model, X_val, y_val)
@@ -73,6 +79,25 @@ def main(only: str | None = None) -> None:
         joblib.dump(model, config.MODELS_DIR / f"{name}.joblib")
         print(f"  {name}: val PR-AUC {m['val_pr_auc']:.4f}  ROC-AUC {m['val_roc_auc']:.4f}")
 
+    if only != "lgbm":
+        train_baselines_and_lr(record, tag_cols, X_tr, y_tr)
+
+    if only != "lr":
+        print("lightgbm ...")
+        neg_pos = float((y_tr == 0).sum() / (y_tr == 1).sum())
+        for spw, suffix in [(1.0, ""), (neg_pos, "_balanced")]:
+            m, params, cv, secs = tune(
+                "lgbm" + suffix, pipelines.lgbm(tag_cols, scale_pos_weight=spw),
+                {"clf__num_leaves": [31, 63]}, X_tr, y_tr,
+            )
+            record("lgbm" + suffix, m, params | {"scale_pos_weight": round(spw, 3)}, cv, secs)
+
+    preds.to_parquet(preds_path, index=False)
+    results_path.write_text(json.dumps(results, indent=2))
+    print("done")
+
+
+def train_baselines_and_lr(record, tag_cols, X_tr, y_tr):
     print("baselines ...")
     for name, model in [("majority", MajorityBaseline()), ("rule", RuleBaseline())]:
         t = time.time()
@@ -94,22 +119,8 @@ def main(only: str | None = None) -> None:
         )
         record("lr_text" + suffix, m, params, cv, secs)
 
-    if only != "lr":
-        print("lightgbm ...")
-        neg_pos = float((y_tr == 0).sum() / (y_tr == 1).sum())
-        for spw, suffix in [(1.0, ""), (neg_pos, "_balanced")]:
-            m, params, cv, secs = tune(
-                "lgbm" + suffix, pipelines.lgbm(tag_cols, scale_pos_weight=spw),
-                {"clf__num_leaves": [31, 63]}, X_tr, y_tr,
-            )
-            record("lgbm" + suffix, m, params | {"scale_pos_weight": round(spw, 3)}, cv, secs)
-
-    preds.to_parquet(config.PROCESSED_DIR / "val_preds.parquet", index=False)
-    (config.REPORTS_DIR / "val_results.json").write_text(json.dumps(results, indent=2))
-    print("done")
-
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["lr"], default=None)
+    ap.add_argument("--only", choices=["lr", "lgbm"], default=None)
     main(ap.parse_args().only)
