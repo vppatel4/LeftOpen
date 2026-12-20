@@ -6,7 +6,7 @@ Given a new question on a technical Q&A site, it predicts the probability that t
 
 - Model: Logistic regression, TF-IDF + structured (scikit-learn pipeline saved with joblib as `models/lr_text.joblib`)
 - Inputs (all known at posting time): title + body text (TF-IDF, words and 2-word phrases, 50k max), body/title length, code blocks, links, images, title ends with "?", number of tags, top-50 tag flags, tags' past 24h answer rates (only from questions whose outcome was already known), hour and weekday (UTC), asker's earlier questions and answers, and account age.
-- Decision threshold: 0.180 (lowest cost on validation with C_fn = 5, C_fp = 1). Risk levels: high at or above 0.517 (the top 10.0% of validation scores), medium at or above the threshold, low below it.
+- Decision threshold: 0.175 (lowest cost on validation with C_fn = 5, C_fp = 1). Risk levels: high at or above 0.508 (the top 10.0% of validation scores), medium at or above the threshold, low below it.
 
 ## Data
 
@@ -18,18 +18,18 @@ Given a new question on a technical Q&A site, it predicts the probability that t
 
 | Metric | Value |
 |---|---|
-| PR-AUC (main) | 0.568 (base rate 0.387) |
-| ROC-AUC | 0.680 |
-| Precision / recall at threshold | 43.0% / 90.8% |
-| F1 at threshold | 0.584 |
-| Precision@K (top 10.0% per day) | 60.2% |
-| Recall@K | 23.7% |
+| PR-AUC (main) | 0.563 (base rate 0.387) |
+| ROC-AUC | 0.673 |
+| Precision / recall at threshold | 42.5% / 91.9% |
+| F1 at threshold | 0.581 |
+| Precision@K (top 10.0% per day) | 59.5% |
+| Recall@K | 23.4% |
 
 ## Limitations
 
 - **One site.** Trained only on DBA Stack Exchange. Other communities have different helpers, norms and topics.
 - **Drift.** The unanswered rate rose from 25% (train) to 39% (test) and keeps rising. Ranking held up, but probabilities are too low on recent data. It needs regular retraining and monitoring.
-- **Edited text.** The dump holds the latest edited title/body/tags, not the version at posting time, so text features are slightly optimistic.
+- **Text as first posted.** Title, body and tags come from the first revision in PostHistory.xml (17.7% of titles and 28.5% of tag sets were edited later). Using the edited versions instead would have leaked a little: test PR-AUC was 0.568 with edited text vs 0.563 with the original text.
 - **The 24h label is a hard line.** An answer at 23h and one at 1 minute count the same.
 - **Weak signal overall.** It ranks better than chance (about 1.5x the base rate) but makes many mistakes. With 5:1 costs it flags most questions.
 - Deleted questions and answers are not in the dump.

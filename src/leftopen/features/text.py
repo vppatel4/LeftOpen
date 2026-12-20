@@ -3,10 +3,12 @@
 import re
 import warnings
 
-from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
+from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning, XMLParsedAsHTMLWarning
 from markdown_it import MarkdownIt
 
+# some bodies are just a pasted URL or an XML execution plan; parsing them as HTML is fine
 warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
 
 _SPACES = re.compile(r"\s+")
 
