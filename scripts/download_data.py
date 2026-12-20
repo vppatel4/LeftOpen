@@ -1,4 +1,5 @@
-"""Download the DBA Stack Exchange dump and extract Posts.xml and Users.xml into data/raw/.
+"""Download the DBA Stack Exchange dump and extract Posts.xml, PostHistory.xml and Users.xml
+into data/raw/.
 
 Usage:
     python scripts/download_data.py
@@ -14,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from leftopen import config  # noqa: E402
 
-WANTED = ["Posts.xml", "Users.xml"]
+WANTED = ["Posts.xml", "PostHistory.xml", "Users.xml"]
 
 
 def download(url: str, dest: Path, retries: int = 10) -> None:
@@ -52,7 +53,7 @@ def download(url: str, dest: Path, retries: int = 10) -> None:
 def extract(archive: Path, out_dir: Path) -> None:
     missing = [name for name in WANTED if not (out_dir / name).exists()]
     if not missing:
-        print("Posts.xml and Users.xml already extracted")
+        print("all needed XML files already extracted")
         return
     print(f"extracting {missing}")
     with py7zr.SevenZipFile(archive, "r") as z:
