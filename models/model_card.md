@@ -6,7 +6,7 @@ Given a new question on a technical Q&A site, it predicts the probability that t
 
 - Model: Logistic regression, TF-IDF + structured (scikit-learn pipeline saved with joblib as `models/lr_text.joblib`)
 - Inputs (all known at posting time): title + body text (TF-IDF, words and 2-word phrases, 50k max), body/title length, code blocks, links, images, title ends with "?", number of tags, top-50 tag flags, tags' past 24h answer rates (only from questions whose outcome was already known), hour and weekday (UTC), asker's earlier questions and answers, and account age.
-- Decision threshold: 0.180 (lowest cost on validation with C_fn = 5, C_fp = 1). Risk levels: high at or above 0.517 (the top 10.0% of validation scores), medium at or above the threshold, low below it.
+- Decision threshold: 0.175 (lowest cost on validation with C_fn = 5, C_fp = 1). Risk levels: high at or above 0.508 (the top 10.0% of validation scores), medium at or above the threshold, low below it.
 
 ## Data
 
@@ -18,12 +18,12 @@ Given a new question on a technical Q&A site, it predicts the probability that t
 
 | Metric | Value |
 |---|---|
-| PR-AUC (main) | 0.568 (base rate 0.387) |
-| ROC-AUC | 0.680 |
-| Precision / recall at threshold | 43.0% / 90.8% |
-| F1 at threshold | 0.584 |
-| Precision@K (top 10.0% per day) | 60.2% |
-| Recall@K | 23.7% |
+| PR-AUC (main) | 0.563 (base rate 0.387) |
+| ROC-AUC | 0.673 |
+| Precision / recall at threshold | 42.5% / 91.9% |
+| F1 at threshold | 0.581 |
+| Precision@K (top 10.0% per day) | 59.5% |
+| Recall@K | 23.4% |
 
 ## Limitations
 
