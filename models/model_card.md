@@ -29,7 +29,7 @@ Given a new question on a technical Q&A site, it predicts the probability that t
 
 - **One site.** Trained only on DBA Stack Exchange. Other communities have different helpers, norms and topics.
 - **Drift.** The unanswered rate rose from 25% (train) to 39% (test) and keeps rising. Ranking held up, but probabilities are too low on recent data. It needs regular retraining and monitoring.
-- **Edited text.** The dump holds the latest edited title/body/tags, not the version at posting time, so text features are slightly optimistic.
+- **Text as first posted.** Title, body and tags come from the first revision in PostHistory.xml (17.7% of titles and 28.5% of tag sets were edited later). Using the edited versions instead would have leaked a little: test PR-AUC was 0.568 with edited text vs 0.563 with the original text.
 - **The 24h label is a hard line.** An answer at 23h and one at 1 minute count the same.
 - **Weak signal overall.** It ranks better than chance (about 1.5x the base rate) but makes many mistakes. With 5:1 costs it flags most questions.
 - Deleted questions and answers are not in the dump.
