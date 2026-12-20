@@ -2,6 +2,8 @@ numpy==1.26.4
 pandas==2.2.3
 pyarrow==17.0.0
 beautifulsoup4==4.12.3
+markdown-it-py==3.0.0
+linkify-it-py==2.0.3
 scikit-learn==1.5.2
 lightgbm==4.5.0
 joblib==1.4.2
