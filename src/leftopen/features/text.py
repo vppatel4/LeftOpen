@@ -1,13 +1,23 @@
-"""Turn a question's HTML body into plain text plus a few simple counts."""
+"""Turn a question's body into plain text plus a few simple counts."""
 
 import re
 import warnings
 
 from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
+from markdown_it import MarkdownIt
 
 warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
 
 _SPACES = re.compile(r"\s+")
+
+# Stack Exchange stores what the asker typed as Markdown (CommonMark). Bare URLs become
+# links and raw HTML is allowed, like on the site.
+_MD = MarkdownIt("commonmark", {"html": True, "linkify": True}).enable("linkify")
+
+
+def render_markdown(markdown: str) -> str:
+    """Original Markdown -> HTML, so the same HTML cleaning works for every body."""
+    return _MD.render(markdown or "")
 
 
 def html_stats(html: str) -> dict:

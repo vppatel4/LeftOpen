@@ -80,22 +80,34 @@ Questions per year:
 | Questions with no owner (deleted user) | 2.9% |
 | Answers whose question is not in the kept set | 5 (includes answers to the dropped last 7 days and deleted questions) |
 
+## Original text vs later edits
+
+Posts.xml holds the latest edited version of each question. We replace title, body and
+tags with the first revision from PostHistory.xml (what the asker actually posted).
+
+| What | Share of questions |
+|---|---|
+| Original title, body and tags found | 99.7% |
+| Title was edited later | 17.7% |
+| Tags were edited later | 28.5% |
+| Max number of tags after using originals | 5 |
+
 ## Raw examples
 
-**Error installing SQL Server 2008 - all componets installed successfully except database engine**  
-Posted 2013-05-29 18:26:46.723000 · tags: sql-server, sql-server-2008, installation · first answer after 2.2h · unanswered_24h = 0
+**I am getting error while installation of sqlsserver2008 and all componets gets installed successfully except database engine, It got failed**  
+Posted 2013-05-29 18:26:46.723000 · tags: sql-server-2008 · first answer after 2.2h · unanswered_24h = 0
 
-> Below is the error I copied, please someone help me, I have tried at least 10 times in the last 3 days. It is SQL Server 2008 R2 and I wanted to install it on Windows 7. Microsoft SQL Server 2008 Setup The following error has occurred: Wait on the Database Engine recovery handle failed. Check the SQ...
+> Below is the error i copied , please someone help me, I have tried atleast 10times since last 3 days. Its sqlserver2008 R2 and i wanted to install on window7 Microsoft SQL Server 2008 Setup The following error has occurred: Wait on the Database Engine recovery handle failed. Check the SQL Server err...
 
 **Access 2013 update rows from multiple rows**  
 Posted 2015-09-15 13:31:40.730000 · tags: ms-access · first answer after 150.5h · unanswered_24h = 1
 
-> I need help to construct an update query to populate MynewField with contents from multiple fields and rows where the MapID is the same. RowID---MapID-----Extension----- Name------ MynewField 7 318 #222 [#222Tom] 22 318 Tom [#222Tom]
+> I need help to construct an update query to populate MynewField with contents from multiple fields and rows where the MapID is the same. RowID---MapID-----Extension----- Name------ MynewField 7-----------318------#222-----------------------------[#222Tom] 22---------318---------------------------Tom...
 
-**How does Snapchat store its data?**  
+**Hi-Level, Beginner Question About Snapchat Database organization**  
 Posted 2015-11-05 15:35:27.897000 · tags: database-design · first answer after 0.6h · unanswered_24h = 0
 
-> I am a highschool student who is interested in developing apps and learning more about databases and servers, so please bear with me if this is the wrong place to ask or if it's a obvious answer. I have developed a few small database iPhone apps with Parse.com, so what somewhat of an idea of how a d...
+> I am a high school student who is interested in developing apps and learning more about databases and servers, so please bear with me if this is the wrong place to ask or if it's a obvious answer. I have developed a few small database iPhone apps with Parse.com , so what somewhat of an idea of how a...
 
 **How can I get the MySQL super_read_only setting to work?**  
 Posted 2015-12-12 01:40:32.117000 · tags: mysql, mysql-5.7 · first answer after 279.4h · unanswered_24h = 1

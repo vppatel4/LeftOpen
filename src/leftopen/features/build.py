@@ -19,6 +19,8 @@ FORBIDDEN = {
     "AcceptedAnswerId", "ClosedDate", "LastActivityDate", "LastEditDate", "Reputation",
     # our own label columns
     "first_answer_at", "hours_to_first_answer", "unanswered_24h",
+    # whether the question was edited later (only kept for the data check)
+    "title_edited", "tags_edited", "original_text",
 }
 
 STRUCT_COLS = [

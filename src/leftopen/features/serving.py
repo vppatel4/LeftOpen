@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 import pandas as pd
 
 from leftopen.features.build import STRUCT_COLS
-from leftopen.features.text import html_stats
+from leftopen.features.text import html_stats, render_markdown
 
 
 def question_row(
@@ -25,7 +25,7 @@ def question_row(
     posted_at = posted_at or datetime.now(timezone.utc)
     if posted_at.tzinfo is not None:  # training timestamps are UTC
         posted_at = posted_at.astimezone(timezone.utc)
-    stats = html_stats(body)
+    stats = html_stats(render_markdown(body))  # same as training: Markdown (or HTML) in
     tags = [t.strip().lower() for t in tags if t.strip()]
 
     rates, counts = [], []
